@@ -100,7 +100,7 @@ a.sem{display:block;background:var(--surface);border:1px solid var(--line);paddi
   <h2>Verba do trimestre</h2>
   <div class="panel"><span id="tri"></span><div class="bar"><span id="tribar"></span></div></div>
   <p class="note">Seguidores: em 16/11 o perfil foi repostado pelo Estribo (393 mil seguidores). Os seguidores que chegaram por esse repost são orgânicos e não entram na conta do anúncio. Aqui aparecem só os seguidores que a Meta atribui a quem viu o anúncio da focaccia.</p>
-  <p class="note">Plano das conversas no WhatsApp: R$ 30/dia, mantidos até 31/01. A campanha de seguidores tem verba própria, de R$ 13/dia desde 16/11, combinada com o Diego, e por isso aparece à parte.</p>
+  <p class="note">Plano das conversas no WhatsApp: R$ 30/dia, mantidos até 31/01. A campanha de seguidores teve verba própria, de R$ 13/dia, de 16/11 a 8/12, quando foi pausada, e por isso aparece à parte.</p>
 </section>
 
 <section>
@@ -163,7 +163,7 @@ const SEGM={g:283.93,i:11924,c:449,v:430,f:171};
 const anuncios=()=>[
 ['A4 Como funciona',AA,'Ativo',824.29,21788,'36 conversas',824.29/36],
 ['A5 Não é só carne',AA,'Ativo',94.44,2337,'5 conversas',94.44/5],
-['A focaccia que virou assunto',SG,'Ativo',SEGM.g,SEGM.i,SEGM.v+' visitas ao perfil',SEGM.g/SEGM.v],
+['A focaccia que virou assunto',SG,'Pausado em 8/12',SEGM.g,SEGM.i,SEGM.v+' visitas ao perfil',SEGM.g/SEGM.v],
 ['A4 Como funciona',AM,'Pausado',85.26,2536,'18 conversas',85.26/18],
 ['A1 O fogo pronto',AM,'Pausado',13.94,474,'4 conversas',13.94/4],
 ['A5 Não é só carne',AM,'Pausado',5.32,88,'sem conversa',null],
@@ -180,7 +180,7 @@ const WA={g:AMt.g+AAt.g,i:AMt.i+AAt.i,c:AMt.c+AAt.c,r:AMt.r+AAt.r};
 const totalG=WA.g+SEGM.g,totalI=WA.i+SEGM.i;
 const cpr=o=>o.g/o.r,cpm=o=>o.g/o.i*1000;
 const $=id=>document.getElementById(id);
-$('lead').textContent=`Em ${dias.length} dias, ${brl(totalG)} investidos e ${WA.r} conversas no WhatsApp. A última semana foi fraca, e em 8/12 entrou no ar um conjunto novo de anúncios, voltado para janeiro no litoral. A campanha de seguidores soma ${SEGM.f} seguidores novos vindos do anúncio.`;
+$('lead').textContent=`Em ${dias.length} dias, ${brl(totalG)} investidos e ${WA.r} conversas no WhatsApp. A última semana foi fraca, e em 8/12 entrou no ar um conjunto novo de anúncios, voltado para janeiro no litoral. A campanha de seguidores foi pausada em 8/12, com ${SEGM.f} seguidores novos vindos do anúncio até 7/12.`;
 const sem=[];for(let k=0;k<dias.length;k+=7){const b=dias.slice(k,k+7);const r=b.reduce((t,x)=>t+x.am.r+x.aa.r,0);sem.push({de:b[0].d.slice(0,5),ate:b[b.length-1].d.slice(0,5),n:b.length,r});}
 const fx=d=>d.replace(/^0/,'');
 $('semanas').innerHTML=sem.map((w,k)=>`<div class="cell${k===sem.length-1?' featured':''}"><span class="lab">${fx(w.de)} a ${fx(w.ate)}${w.n<7?' (em andamento)':''}</span><div class="num">${w.r}</div><div class="ctx">conversas · ${(w.r/w.n).toFixed(1).replace('.',',')} por dia${k===0?' · público amplo até 7/11':''}</div></div>`).join('');
@@ -197,7 +197,7 @@ const acao=(n,tit,cl,per,o)=>`<div class="cell"><h3 class="${cl}">${n} · ${tit}
 $('acoes').innerHTML=
 acao('Ação 1','Público amplo','amplo','3/11 a 7/11, pausado',AMt)+
 acao('Ação 2','Bairros nobres','aa','desde 7/11, com menos verba desde 8/12',AAt)+
-`<div class="cell"><h3 class="gold">Ação 3 · Seguidores</h3><span class="lab">desde 16/11, ativo</span><div class="num">${brl(SEGM.g/SEGM.v)}</div><div class="ctx">por visita ao perfil</div>${rows([['Investimento',brl(SEGM.g)],['Visitas ao perfil',SEGM.v],['Impressões',int(SEGM.i)],['Cliques',SEGM.c],['Seguidores vindos do anúncio',SEGM.f],['Custo por seguidor',brl(SEGM.g/SEGM.f)]])}</div>`+
+`<div class="cell"><h3 class="gold">Ação 3 · Seguidores</h3><span class="lab">de 16/11 a 8/12, pausado</span><div class="num">${brl(SEGM.g/SEGM.v)}</div><div class="ctx">por visita ao perfil</div>${rows([['Investimento',brl(SEGM.g)],['Visitas ao perfil',SEGM.v],['Impressões',int(SEGM.i)],['Cliques',SEGM.c],['Seguidores vindos do anúncio',SEGM.f],['Custo por seguidor',brl(SEGM.g/SEGM.f)]])}</div>`+
 `<div class="cell featured"><h3 class="aa">Ação 4 · Litoral em janeiro</h3><span class="lab">desde 8/12</span><div class="ctx">Primeira leitura entre 15 e 18/12.</div>${rows([['Região','Xangri-lá + 40 km'],['Peças','3'],['Foco','janeiro']])}</div>`;
 const gasto=dias.reduce((s,x)=>s+x.am.g+x.aa.g,0),planoAte=dias.length*PLANO_DIA;
 $('pace').textContent=`Nos ${dias.length} dias, as campanhas de conversas gastaram ${brl(gasto)} dos ${brl(planoAte)} planejados (${pct(gasto/planoAte*100)}). A Meta distribui o orçamento de cada dia conforme a demanda.`;
