@@ -62,10 +62,10 @@ a.sem{display:block;background:var(--surface);border:1px solid var(--line);paddi
   <div class="kicker">Eu Asso pra Ti · Anúncios da fase 2</div>
   <h1>Painel da fase 2</h1>
   <p class="lead" id="lead"></p>
-  <div class="meta mono">Período: 3 de novembro a 7 de dezembro de 2026 · Dados da Meta com 07/12 fechado · Anúncios novos publicados em 08/12</div>
+  <div class="meta mono">Período: 3 de novembro a 9 de dezembro de 2026 · Dados da Meta: 08/12 fechado e 09/12 em tempo real (parcial, até as 15:43)</div>
 </header>
 
-<div class="cell featured" style="margin-bottom:28px"><h3>Campanha de seguidores: pausada em 8/12</h3><p>Pausei os anúncios de seguidores para concentrar o trabalho em janeiro. De 16/11 a 7/12 eles trouxeram 171 seguidores novos, com R$ 283,93 investidos. No ar ficam só os anúncios de conversa no WhatsApp.</p></div>
+<div class="cell featured" style="margin-bottom:28px"><h3>Campanha de seguidores: pausada em 8/12</h3><p>Pausei os anúncios de seguidores para concentrar o trabalho em janeiro. De 16/11 a 8/12 eles trouxeram 171 seguidores novos, com R$ 287,85 investidos. No ar ficam só os anúncios de conversa no WhatsApp.</p></div>
 
 <h2 style="margin-bottom:8px">Conversas por semana</h2>
 <section aria-label="Conversas por semana" class="grid g4" id="semanas"></section>
@@ -92,8 +92,8 @@ a.sem{display:block;background:var(--surface);border:1px solid var(--line);paddi
 <section>
   <h2>Investimento diário</h2>
   <div class="panel">
-    <div id="chart" role="img" aria-label="Investimento por dia de 3 de novembro a 7 de dezembro, por ação, com o número de conversas de cada dia e a referência de 30 reais por dia."></div>
-    <div class="legend"><span><i style="background:var(--teal)"></i>Público amplo</span><span><i style="background:var(--ember)"></i>Bairros nobres</span><span><i style="background:var(--gold)"></i>Seguidores</span><span>Linha tracejada: R$ 30/dia planejados</span><span>Número sobre a barra: conversas</span></div>
+    <div id="chart" role="img" aria-label="Investimento por dia de 3 de novembro a 9 de dezembro (9/12 parcial), por ação, com o número de conversas de cada dia e a referência de 30 reais por dia."></div>
+    <div class="legend"><span><i style="background:var(--teal)"></i>Público amplo</span><span><i style="background:var(--ember)"></i>Bairros nobres</span><span><i style="background:#3b6ea8"></i>Litoral em janeiro</span><span><i style="background:var(--gold)"></i>Seguidores</span><span>Linha tracejada: R$ 30/dia planejados</span><span>Número sobre a barra: conversas</span></div>
   </div>
   <p class="note" id="pace"></p>
 </section>
@@ -160,11 +160,17 @@ const dias=[
 {d:'04/12',am:z,aa:{g:16.50,i:453,c:2,r:0},sg:10.78},
 {d:'05/12',am:z,aa:{g:22.41,i:837,c:3,r:0},sg:10.12},
 {d:'06/12',am:z,aa:{g:36.28,i:1422,c:9,r:1},sg:15.95},
-{d:'07/12',am:z,aa:{g:25.81,i:906,c:6,r:1},sg:11.38}];
-const SEGM={g:283.93,i:11924,c:449,v:430,f:171};
+{d:'07/12',am:z,aa:{g:25.81,i:906,c:6,r:1},sg:11.38},
+{d:'08/12',am:z,aa:{g:10.79,i:239,c:0,r:0},li:{g:27.66,i:553,c:6,r:1},sg:3.92},
+{d:'09/12',am:z,aa:{g:2.23,i:62,c:0,r:0},li:{g:27.89,i:816,c:7,r:2},sg:0}];
+dias.forEach(x=>{x.li=x.li||z});
+const SEGM={g:287.85,i:12166,c:457,v:437,f:171};
 const anuncios=()=>[
-['A4 Como funciona',AA,'Ativo',824.29,21788,'36 conversas',824.29/36],
-['A5 Não é só carne',AA,'Ativo',94.44,2337,'5 conversas',94.44/5],
+['J1 Vídeo Verão no litoral','Litoral','Ativo',46.15,1168,'3 conversas',46.15/3],
+['A4 Como funciona','Litoral','Ativo',8.86,183,'sem conversa ainda',null],
+['J2 Carrossel Casa de praia em janeiro','Litoral','Ativo',0.54,18,'sem conversa ainda',null],
+['A4 Como funciona',AA,'Ativo',837.31,22088,'36 conversas',837.31/36],
+['A5 Não é só carne',AA,'Ativo',94.44,2338,'5 conversas',94.44/5],
 ['A focaccia que virou assunto',SG,'Pausado em 8/12',SEGM.g,SEGM.i,SEGM.v+' visitas ao perfil',SEGM.g/SEGM.v],
 ['A4 Como funciona',AM,'Pausado',85.26,2536,'18 conversas',85.26/18],
 ['A1 O fogo pronto',AM,'Pausado',13.94,474,'4 conversas',13.94/4],
@@ -176,33 +182,33 @@ const PLANO=(28+31+31)*30, PLANO_DIA=30;
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const int=v=>v.toLocaleString('pt-BR');
 const pct=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
-const soma=k=>{const o={g:0,i:0,c:0,r:0};dias.forEach(x=>{for(const f in o)o[f]+=x[k][f]});return o};
-const AMt=soma('am'),AAt=soma('aa');
-const WA={g:AMt.g+AAt.g,i:AMt.i+AAt.i,c:AMt.c+AAt.c,r:AMt.r+AAt.r};
+const soma=k=>{const o={g:0,i:0,c:0,r:0};dias.forEach(x=>{for(const f in o)o[f]+=(x[k]||z)[f]});return o};
+const AMt=soma('am'),AAt=soma('aa'),LIt=soma('li');
+const WA={g:AMt.g+AAt.g+LIt.g,i:AMt.i+AAt.i+LIt.i,c:AMt.c+AAt.c+LIt.c,r:AMt.r+AAt.r+LIt.r};
 const totalG=WA.g+SEGM.g,totalI=WA.i+SEGM.i;
 const cpr=o=>o.g/o.r,cpm=o=>o.g/o.i*1000;
 const $=id=>document.getElementById(id);
-$('lead').textContent=`Em ${dias.length} dias, ${brl(totalG)} investidos e ${WA.r} conversas no WhatsApp. A última semana foi fraca, e em 8/12 entrou no ar um conjunto novo de anúncios, voltado para janeiro no litoral. A campanha de seguidores foi pausada em 8/12, com ${SEGM.f} seguidores novos vindos do anúncio até 7/12.`;
-const sem=[];for(let k=0;k<dias.length;k+=7){const b=dias.slice(k,k+7);const r=b.reduce((t,x)=>t+x.am.r+x.aa.r,0);sem.push({de:b[0].d.slice(0,5),ate:b[b.length-1].d.slice(0,5),n:b.length,r});}
+$('lead').textContent=`Em ${dias.length} dias, ${brl(totalG)} investidos e ${WA.r} conversas no WhatsApp. A semana de 1º a 7/12 foi fraca, e o conjunto novo de janeiro no litoral, no ar desde 8/12, já soma ${LIt.r} conversas (9/12 ainda em andamento). A campanha de seguidores foi pausada em 8/12, com ${SEGM.f} seguidores novos vindos do anúncio até 7/12.`;
+const sem=[];for(let k=0;k<dias.length;k+=7){const b=dias.slice(k,k+7);const r=b.reduce((t,x)=>t+x.am.r+x.aa.r+x.li.r,0);sem.push({de:b[0].d.slice(0,5),ate:b[b.length-1].d.slice(0,5),n:b.length,r});}
 const fx=d=>d.replace(/^0/,'');
 $('semanas').innerHTML=sem.map((w,k)=>`<div class="cell${k===sem.length-1?' featured':''}"><span class="lab">${fx(w.de)} a ${fx(w.ate)}${w.n<7?' (em andamento)':''}</span><div class="num">${w.r}</div><div class="ctx">conversas · ${(w.r/w.n).toFixed(1).replace('.',',')} por dia${k===0?' · público amplo até 7/11':''}</div></div>`).join('');
-$('semnota').textContent='A primeira semana teve o público amplo, com mais volume e contatos menos qualificados. Desde 7/11 os anúncios falam só com bairros nobres. A semana de 1º a 7/12 foi a mais fraca, e os anúncios de janeiro no litoral entraram em 8/12.';
+$('semnota').textContent='A primeira semana teve o público amplo, com mais volume e contatos menos qualificados. Desde 7/11 os anúncios falam só com bairros nobres. A semana de 1º a 7/12 foi a mais fraca, e os anúncios de janeiro no litoral entraram em 8/12. A última faixa (8 e 9/12) é parcial: 9/12 segue em andamento.';
 $('kpis').innerHTML=[
 ['Investimento',brl(totalG),`${brl(WA.g)} em conversas, ${brl(SEGM.g)} em seguidores`],
-['Conversas',int(WA.r),`${AMt.r} no público amplo, ${AAt.r} nos bairros nobres`],
+['Conversas',int(WA.r),`${AMt.r} no amplo, ${AAt.r} nos bairros nobres, ${LIt.r} no litoral`],
 ['Custo por conversa',brl(cpr(WA)),'estimativa da proposta: R$ 10 a R$ 25'],
 ['Impressões',int(totalI),`custo por mil nas conversas: ${brl(cpm(WA))}`]
 ].map(k=>`<div class="cell"><span class="lab">${k[0]}</span><div class="num">${k[1]}</div><div class="ctx">${k[2]}</div></div>`).join('');
-$('diag').textContent=`A última semana foi fraca nas conversas: 5 de 1º a 7/12, a menor das cinco semanas. O que mais pesa na leitura: o público de Porto Alegre já viu bastante o mesmo anúncio, e no fim do ano é provável que boa parte de quem faria festa em dezembro já tenha contratado. Por isso o anúncio e o público mudaram para janeiro no litoral. No acumulado dos bairros nobres são ${AAt.r} conversas a ${brl(cpr(AAt))}.`;
+$('diag').textContent=`A última semana foi fraca nas conversas: 5 de 1º a 7/12, a menor das cinco semanas. O que mais pesa na leitura: o público de Porto Alegre já viu bastante o mesmo anúncio, e no fim do ano é provável que boa parte de quem faria festa em dezembro já tenha contratado. Por isso o anúncio e o público mudaram para janeiro no litoral. No acumulado dos bairros nobres são ${AAt.r} conversas a ${brl(cpr(AAt))}. O litoral, em 8 e 9/12 (9/12 parcial), soma ${brl(LIt.g)} e ${LIt.r} conversas, a ${brl(cpr(LIt))} cada. É começo e a amostra é pequena: a primeira leitura de verdade fica para 15 a 18/12.`;
 const rows=l=>`<div class="rows">${l.map(r=>`<span>${r[0]}</span><b>${r[1]}</b>`).join('')}</div>`;
 const acao=(n,tit,cl,per,o)=>`<div class="cell"><h3 class="${cl}">${n} · ${tit}</h3><span class="lab">${per}</span><div class="num">${brl(cpr(o))}</div><div class="ctx">por conversa</div>${rows([['Investimento',brl(o.g)],['Conversas',o.r],['Impressões',int(o.i)],['Cliques no link',o.c],['Taxa de clique',pct(o.c/o.i*100)]])}</div>`;
 $('acoes').innerHTML=
 acao('Ação 1','Público amplo','amplo','3/11 a 7/11, pausado',AMt)+
 acao('Ação 2','Bairros nobres','aa','desde 7/11, com menos verba desde 8/12',AAt)+
 `<div class="cell"><h3 class="gold">Ação 3 · Seguidores</h3><span class="lab">de 16/11 a 8/12, pausado</span><div class="num">${brl(SEGM.g/SEGM.v)}</div><div class="ctx">por visita ao perfil</div>${rows([['Investimento',brl(SEGM.g)],['Visitas ao perfil',SEGM.v],['Impressões',int(SEGM.i)],['Cliques',SEGM.c],['Seguidores vindos do anúncio',SEGM.f],['Custo por seguidor',brl(SEGM.g/SEGM.f)]])}</div>`+
-`<div class="cell featured"><h3 class="aa">Ação 4 · Litoral em janeiro</h3><span class="lab">desde 8/12</span><div class="ctx">Primeira leitura entre 15 e 18/12.</div>${rows([['Região','Xangri-lá + 40 km'],['Peças','3'],['Foco','janeiro']])}</div>`;
-const gasto=dias.reduce((s,x)=>s+x.am.g+x.aa.g,0),planoAte=dias.length*PLANO_DIA;
-$('pace').textContent=`Nos ${dias.length} dias, as campanhas de conversas gastaram ${brl(gasto)} dos ${brl(planoAte)} planejados (${pct(gasto/planoAte*100)}). A Meta distribui o orçamento de cada dia conforme a demanda.`;
+`<div class="cell featured"><h3 class="aa">Ação 4 · Litoral em janeiro</h3><span class="lab">desde 8/12, em andamento</span><div class="num">${brl(cpr(LIt))}</div><div class="ctx">por conversa (amostra pequena, primeira leitura entre 15 e 18/12)</div>${rows([['Investimento',brl(LIt.g)],['Conversas',LIt.r],['Impressões',int(LIt.i)],['Cliques no link',LIt.c],['Taxa de clique',pct(LIt.c/LIt.i*100)],['Região','Xangri-lá + 40 km']])}</div>`;
+const gasto=dias.reduce((s,x)=>s+x.am.g+x.aa.g+x.li.g,0),planoAte=dias.length*PLANO_DIA;
+$('pace').textContent=`Nos ${dias.length} dias, as campanhas de conversas (9/12 parcial) gastaram ${brl(gasto)} dos ${brl(planoAte)} planejados (${pct(gasto/planoAte*100)}). A Meta distribui o orçamento de cada dia conforme a demanda.`;
 $('tri').innerHTML=`Conversas: <b class="mono">${brl(WA.g)}</b> de ${brl(PLANO)} previstos (${pct(WA.g/PLANO*100)}) · Seguidores, à parte: <b class="mono">${brl(SEGM.g)}</b>`;
 $('tribar').style.width=(WA.g/PLANO*100)+'%';
 $("ads").innerHTML=anuncios().map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td>${brl(a[3])}</td><td>${int(a[4])}</td><td>${a[5]}</td><td>${a[6]?brl(a[6]):'sem conversa'}</td></tr>`).join('');
@@ -211,11 +217,12 @@ function draw(){
  let s=`<svg width="${Wd}" height="${H}">`;
  [0,15,30,45].forEach(v=>{s+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:${v==PLANO_DIA?'var(--ink-muted)':'var(--line)'}" ${v==PLANO_DIA?'stroke-dasharray="5 4"':''}/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`});
  dias.forEach((x,i)=>{const w=Math.min(bw*.66,40),cx=m.l+bw*i+bw/2,x0=cx-w/2;
-  const a=x.am.g,b=x.aa.g,c=x.sg;
+  const a=x.am.g,b=x.aa.g,l=x.li.g,c=x.sg;
   s+=`<rect x="${x0}" y="${y(a)}" width="${w}" height="${y(0)-y(a)}" style="fill:var(--teal)"/>`;
   s+=`<rect x="${x0}" y="${y(a+b)}" width="${w}" height="${y(0)-y(b)}" style="fill:var(--ember)"/>`;
-  s+=`<rect x="${x0}" y="${y(a+b+c)}" width="${w}" height="${y(0)-y(c)}" style="fill:var(--gold)"/>`;
-  s+=`<text class="v" x="${cx}" y="${y(a+b+c)-6}" text-anchor="middle">${x.am.r+x.aa.r}</text>`;
+  s+=`<rect x="${x0}" y="${y(a+b+l)}" width="${w}" height="${y(0)-y(l)}" style="fill:#3b6ea8"/>`;
+  s+=`<rect x="${x0}" y="${y(a+b+l+c)}" width="${w}" height="${y(0)-y(c)}" style="fill:var(--gold)"/>`;
+  s+=`<text class="v" x="${cx}" y="${y(a+b+l+c)-6}" text-anchor="middle">${x.am.r+x.aa.r+x.li.r}</text>`;
   s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${Wd/dias.length<34?x.d.slice(0,2):x.d}</text>`});
  el.innerHTML=s+'</svg>';
 }
