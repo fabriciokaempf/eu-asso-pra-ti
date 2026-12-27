@@ -74,7 +74,11 @@ a.sem{display:block;background:var(--surface);border:1px solid var(--line);paddi
 <h2 style="margin-bottom:8px">Conversas por semana</h2>
 <section aria-label="Conversas por semana" class="grid g4" id="semanas"></section>
 <p class="note" id="semnota"></p>
-<section aria-label="Visão geral" class="grid g4" id="kpis"></section>
+<section aria-label="Movimento de dezembro por período">
+  <h2>Movimento de dezembro, por período</h2>
+  <div class="tw"><table><thead><tr><th>Período</th><th>Investimento</th><th>Impressões</th><th>Cliques no link</th><th>Seguidores novos</th><th>Conversas</th><th>O que mudou</th></tr></thead><tbody id="per"></tbody></table></div>
+  <p class="note">Valores das campanhas de conversa no WhatsApp. Seguidores novos são os que a Meta atribui a quem viu esses anúncios.</p>
+</section>
 
 <section>
   <h2>Análise e ações</h2>
@@ -94,17 +98,15 @@ a.sem{display:block;background:var(--surface);border:1px solid var(--line);paddi
 </section>
 
 <section>
-  <h2>Investimento diário</h2>
+  <h2>Investimento diário em dezembro</h2>
   <div class="panel">
-    <div id="chart" role="img" aria-label="Investimento por dia de 3 de novembro a 24 de dezembro, por ação, com o número de conversas de cada dia e a referência da verba diária, 30 reais até 23/12 e 25 reais desde 24/12."></div>
-    <div class="legend"><span><i style="background:var(--teal)"></i>Público amplo</span><span><i style="background:var(--ember)"></i>Bairros nobres</span><span><i style="background:#3b6ea8"></i>Litoral em janeiro</span><span><i style="background:var(--gold)"></i>Seguidores</span><span>Linha tracejada: verba planejada por dia (R$ 30 até 23/12, R$ 25 desde 24/12)</span><span>Número sobre a barra: conversas</span></div>
+    <div id="chart" role="img" aria-label="Investimento por dia de 1º a 24 de dezembro, por ação, com o número de conversas de cada dia e a referência da verba diária, 30 reais até 23/12 e 25 reais desde 24/12."></div>
+    <div class="legend"><span><i style="background:var(--ember)"></i>Bairros nobres</span><span><i style="background:#3b6ea8"></i>Litoral em janeiro</span><span><i style="background:var(--gold)"></i>Seguidores</span><span>Linha tracejada: verba planejada por dia (R$ 30 até 23/12, R$ 25 desde 24/12)</span><span>Número sobre a barra: conversas</span></div>
   </div>
-  <p class="note" id="pace"></p>
 </section>
 
 <section>
-  <h2>Verba do trimestre</h2>
-  <div class="panel"><span id="tri"></span><div class="bar"><span id="tribar"></span></div></div>
+  <h2>Verba diária</h2>
   <p class="note">Seguidores: em 16/11 o perfil foi repostado pelo Estribo (393 mil seguidores). Os seguidores que chegaram por esse repost são orgânicos e não entram na conta do anúncio. Aqui aparecem só os seguidores que a Meta atribui a quem viu o anúncio da focaccia.</p>
   <p class="note">Plano das conversas no WhatsApp: R$ 30/dia até 23/12 e R$ 25/dia desde 24/12, com pausa nas festas de 24 a 27/12, até 31/01. O total previsto desconta os dias de pausa, 25 e 26/12. A campanha de seguidores teve verba própria, de R$ 13/dia, de 16/11 a 8/12, quando foi pausada, e por isso aparece à parte.</p>
 </section>
@@ -212,7 +214,12 @@ const cpr=o=>o.g/o.r,cpm=o=>o.g/o.i*1000;
 const $=id=>document.getElementById(id);
 const M=dias.slice(-10).reduce((o,x)=>{o.i+=x.am.i+x.aa.i+x.li.i;o.c+=x.am.c+x.aa.c+x.li.c;o.g+=x.am.g+x.aa.g+x.li.g;o.r+=x.am.r+x.aa.r+x.li.r;o.f+=x.fo||0;return o},{i:0,c:0,g:0,r:0,f:0});
 const SEGCONV=103,SEGFOCACCIA=171;
-$('lead').textContent=`Em ${dias.length} dias, ${brl(totalG)} investidos e ${WA.r} conversas no WhatsApp. Na semana do Natal as mensagens diminuíram, mas o movimento nos anúncios continua: de 15 a 24/12 foram ${int(M.i)} impressões, ${M.c} cliques no link e ${M.f} seguidores novos vindos dos anúncios de conversa. A campanha de conversas ficou pausada de 24 a 27/12, por causa das festas, e voltou em 27/12. A de seguidores está pausada desde 8/12.`;
+const FO={'01/12':2,'02/12':4,'03/12':3,'04/12':1,'05/12':1,'06/12':4,'07/12':1,'08/12':3,'09/12':7,'10/12':1,'11/12':2,'12/12':0,'13/12':4,'14/12':1};
+dias.forEach(x=>{if(FO[x.d]!==undefined)x.fo=FO[x.d]});
+const D1=dias.findIndex(x=>x.d==='01/12');
+const somaP=(a,b)=>dias.slice(dias.findIndex(x=>x.d===a),dias.findIndex(x=>x.d===b)+1).reduce((o,x)=>{o.g+=x.am.g+x.aa.g+x.li.g;o.i+=x.am.i+x.aa.i+x.li.i;o.c+=x.am.c+x.aa.c+x.li.c;o.r+=x.am.r+x.aa.r+x.li.r;o.f+=x.fo||0;return o},{g:0,i:0,c:0,r:0,f:0});
+const DZ=somaP('01/12','24/12');
+$('lead').textContent=`Movimento de dezembro: ${int(DZ.i)} impressões, ${DZ.c} cliques no link, ${DZ.f} seguidores novos e ${DZ.r} conversas no WhatsApp, até a pausa das festas em 24/12. A campanha de conversas voltou em 27/12. A de seguidores está pausada desde 8/12.`;
 const sem=[];for(let k=0;k<dias.length;k+=7){const b=dias.slice(k,k+7);const r=b.reduce((t,x)=>t+x.am.r+x.aa.r+x.li.r,0);sem.push({de:b[0].d.slice(0,5),ate:b[b.length-1].d.slice(0,5),n:b.length,r});}
 const fx=d=>d.replace(/^0/,'');
 $('semanas').innerHTML=sem.map((w,k)=>`<div class="cell${k===sem.length-1?' featured':''}"><span class="lab">${fx(w.de)} a ${fx(w.ate)}${w.n<7?' (até a pausa)':''}</span><div class="num">${w.r}</div><div class="ctx">${w.r===1?'conversa':'conversas'} · ${(w.r/w.n).toFixed(1).replace('.',',')} por dia${k===0?' · público amplo até 7/11':''}</div></div>`).join('');
@@ -224,12 +231,8 @@ $('mov').innerHTML=[
 ['Conversas no WhatsApp',M.r,`${brl(M.g)} investidos no período`]
 ].map(k=>`<div class="cell featured"><span class="lab">${k[0]}</span><div class="num">${k[1]}</div><div class="ctx">${k[2]}</div></div>`).join('');
 $('movtxt').textContent=`De 15 a 24/12, com poucas mensagens, os anúncios seguiram trabalhando: gente vendo, clicando e começando a seguir o perfil. Desde 3/11, ${SEGCONV} seguidores novos vieram dos anúncios de conversa, além dos ${SEGFOCACCIA} da campanha de seguidores. É bem provável que o motivo de tantos cliques e poucas mensagens seja o período de festas de fim de ano: as pessoas estão ocupadas com a família, a ceia e as compras, veem o anúncio, clicam, mas deixam para chamar depois. Muitas devem estar guardando o número, algo que a Meta não mede. Por isso o movimento é um sinal de interesse, e vale seguir com os anúncios para janeiro.`;
-$('kpis').innerHTML=[
-['Investimento',brl(totalG),`${brl(WA.g)} em conversas, ${brl(SEGM.g)} em seguidores`],
-['Conversas',int(WA.r),`${AMt.r} no amplo, ${AAt.r} nos bairros nobres, ${LIt.r} no litoral`],
-['Custo por conversa',brl(cpr(WA)),'estimativa da proposta: R$ 10 a R$ 25'],
-['Impressões',int(totalI),`custo por mil nas conversas: ${brl(cpm(WA))}`]
-].map(k=>`<div class="cell"><span class="lab">${k[0]}</span><div class="num">${k[1]}</div><div class="ctx">${k[2]}</div></div>`).join('');
+const PERIODOS=[['1 a 7/12','01/12','07/12','Só os bairros nobres no ar'],['8 a 14/12','08/12','14/12','Entrada do litoral; seguidores pausados'],['15 a 21/12','15/12','21/12','Bairros nobres pausados em 20/12'],['22 a 24/12','22/12','24/12','Até a pausa das festas'],['Dezembro','01/12','24/12','Total até a pausa']];
+$('per').innerHTML=PERIODOS.map((p,k)=>{const o=somaP(p[1],p[2]);const t=k===4?'b':'span';return `<tr><td><${t}>${p[0]}</${t}></td><td>${brl(o.g)}</td><td>${int(o.i)}</td><td>${o.c}</td><td>${o.f}</td><td>${o.r}</td><td>${p[3]}</td></tr>`}).join('');
 $('diag').textContent=`A semana de 8 a 14/12 fechou com ${sem[sem.length-3].r} conversas. De 15 a 21/12 foram ${sem[sem.length-2].r}, e de 22 a 24/12, ${sem[sem.length-1].r} (até a pausa em 24/12): na semana do Natal pouca gente fecha data. O movimento, porém, não parou: de 15 a 24/12 foram ${int(M.i)} impressões, ${M.c} cliques no link e ${M.f} seguidores novos, sem nenhuma campanha de seguidores no ar. Com tanta gente vendo o anúncio e clicando, a queda nas mensagens deve vir principalmente do período de festas, em que as pessoas estão ocupadas com a família e deixam para chamar depois. Parte de quem clicou deve estar guardando o número, o que a Meta não consegue medir. O conjunto do litoral é o que está no ar, com o anúncio novo de 21/12. No acumulado dos bairros nobres são ${AAt.r} conversas a ${brl(cpr(AAt))}.`;
 const rows=l=>`<div class="rows">${l.map(r=>`<span>${r[0]}</span><b>${r[1]}</b>`).join('')}</div>`;
 const acao=(n,tit,cl,per,o)=>`<div class="cell"><h3 class="${cl}">${n} · ${tit}</h3><span class="lab">${per}</span><div class="num">${brl(cpr(o))}</div><div class="ctx">por conversa</div>${rows([['Investimento',brl(o.g)],['Conversas',o.r],['Impressões',int(o.i)],['Cliques no link',o.c],['Taxa de clique',pct(o.c/o.i*100)]])}</div>`;
@@ -239,23 +242,20 @@ acao('Ação 2','Bairros nobres','aa','de 7/11 a 19/12, pausado desde 20/12',AAt
 `<div class="cell"><h3 class="gold">Ação 3 · Seguidores</h3><span class="lab">de 16/11 a 8/12, pausado</span><div class="num">${brl(SEGM.g/SEGM.v)}</div><div class="ctx">por visita ao perfil</div>${rows([['Investimento',brl(SEGM.g)],['Visitas ao perfil',SEGM.v],['Impressões',int(SEGM.i)],['Cliques',SEGM.c],['Seguidores vindos do anúncio',SEGM.f],['Custo por seguidor',brl(SEGM.g/SEGM.f)]])}</div>`+
 `<div class="cell featured"><h3 class="aa">Ação 4 · Litoral em janeiro</h3><span class="lab">desde 8/12, pausado de 24 a 27/12 nas festas</span><div class="num">${brl(cpr(LIt))}</div><div class="ctx">por conversa</div>${rows([['Investimento',brl(LIt.g)],['Conversas',LIt.r],['Impressões',int(LIt.i)],['Cliques no link',LIt.c],['Taxa de clique',pct(LIt.c/LIt.i*100)],['Região','Xangri-lá, Atlântida, Estrada do Mar e Capão Novo']])}</div>`;
 const gasto=dias.reduce((s,x)=>s+x.am.g+x.aa.g+x.li.g,0),planoAte=dias.reduce((t,x,i)=>t+(i>=I24()?PLANO_DIA2:PLANO_DIA),0);
-$('pace').textContent=`Nos ${dias.length} dias, as campanhas de conversas gastaram ${brl(gasto)} dos ${brl(planoAte)} planejados (${pct(gasto/planoAte*100)}). A Meta distribui o orçamento de cada dia conforme a demanda.`;
-$('tri').innerHTML=`Conversas: <b class="mono">${brl(WA.g)}</b> de ${brl(PLANO)} previstos (${pct(WA.g/PLANO*100)}) · Seguidores, à parte: <b class="mono">${brl(SEGM.g)}</b>`;
-$('tribar').style.width=(WA.g/PLANO*100)+'%';
 $("ads").innerHTML=anuncios().map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td>${brl(a[3])}</td><td>${int(a[4])}</td><td>${a[5]}</td><td>${a[6]?brl(a[6]):'sem conversa'}</td></tr>`).join('');
 function draw(){
- const el=$('chart'),Wd=el.clientWidth,H=260,m={t:24,r:8,b:26,l:30},iw=Wd-m.l-m.r,ih=H-m.t-m.b,max=45,y=v=>m.t+ih-v/max*ih,bw=iw/dias.length;
+ const el=$('chart'),Wd=el.clientWidth,H=260,m={t:24,r:8,b:26,l:30},iw=Wd-m.l-m.r,ih=H-m.t-m.b,max=45,y=v=>m.t+ih-v/max*ih,DD=dias.slice(D1),bw=iw/DD.length;
  let s=`<svg width="${Wd}" height="${H}">`;
  [0,15,30,45].forEach(v=>{s+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`});
- {const xc=m.l+bw*I24(),xe=Wd-m.r;s+=`<line x1="${m.l}" x2="${xc}" y1="${y(PLANO_DIA)}" y2="${y(PLANO_DIA)}" stroke-dasharray="5 4" style="stroke:var(--ink-muted)"/><line x1="${xc}" x2="${xe}" y1="${y(PLANO_DIA2)}" y2="${y(PLANO_DIA2)}" stroke-dasharray="5 4" style="stroke:var(--ink-muted)"/>`}
- dias.forEach((x,i)=>{const w=Math.min(bw*.66,40),cx=m.l+bw*i+bw/2,x0=cx-w/2;
+ {const xc=m.l+bw*(I24()-D1),xe=Wd-m.r;s+=`<line x1="${m.l}" x2="${xc}" y1="${y(PLANO_DIA)}" y2="${y(PLANO_DIA)}" stroke-dasharray="5 4" style="stroke:var(--ink-muted)"/><line x1="${xc}" x2="${xe}" y1="${y(PLANO_DIA2)}" y2="${y(PLANO_DIA2)}" stroke-dasharray="5 4" style="stroke:var(--ink-muted)"/>`}
+ DD.forEach((x,i)=>{const w=Math.min(bw*.66,40),cx=m.l+bw*i+bw/2,x0=cx-w/2;
   const a=x.am.g,b=x.aa.g,l=x.li.g,c=x.sg;
   s+=`<rect x="${x0}" y="${y(a)}" width="${w}" height="${y(0)-y(a)}" style="fill:var(--teal)"/>`;
   s+=`<rect x="${x0}" y="${y(a+b)}" width="${w}" height="${y(0)-y(b)}" style="fill:var(--ember)"/>`;
   s+=`<rect x="${x0}" y="${y(a+b+l)}" width="${w}" height="${y(0)-y(l)}" style="fill:#3b6ea8"/>`;
   s+=`<rect x="${x0}" y="${y(a+b+l+c)}" width="${w}" height="${y(0)-y(c)}" style="fill:var(--gold)"/>`;
   s+=`<text class="v" x="${cx}" y="${y(a+b+l+c)-6}" text-anchor="middle">${x.am.r+x.aa.r+x.li.r}</text>`;
-  s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${Wd/dias.length<34?x.d.slice(0,2):x.d}</text>`});
+  s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${Wd/DD.length<34?x.d.slice(0,2):x.d}</text>`});
  el.innerHTML=s+'</svg>';
 }
 draw();addEventListener('resize',draw);
