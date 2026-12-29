@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eu Asso pra Ti | Churrasco completo pro teu evento no litoral</title>
-<meta name="description" content="Gastronomia de fogo pra eventos em Capão Novo, Xangri-lá, Atlântida, Atlântida Sul e condomínios da Estrada do Mar. Me conta a data, a praia e quantas pessoas.">
+<title>Eu Asso pra Ti | Churrasco completo pro teu evento</title>
+<meta name="description" content="Gastronomia de fogo pro teu evento, no litoral e onde mais tu quiser reunir a tua gente. Me conta a data, o lugar e quantas pessoas.">
 <meta name="theme-color" content="#150F0B">
 <link rel="canonical" href="https://fabriciokaempf.github.io/eu-asso-pra-ti/evento/">
 <meta property="og:type" content="website">
@@ -118,7 +118,7 @@ section{scroll-margin-top:0}
 .pedir .fala p{margin-top:16px;font-size:1.35rem;max-width:38ch}
 form{display:grid;gap:24px}
 form label,legend{display:block;font-weight:600;color:var(--creme);font-size:1.3rem;margin-bottom:8px}
-input[type=date],input[type=number],select{width:100%;height:58px;padding:0 14px;font:500 1.3rem Barlow,sans-serif;color:var(--creme);background:var(--carvao);border:1px solid var(--apagado);border-radius:3px;color-scheme:dark;-webkit-appearance:none;appearance:none}
+input[type=date],input[type=number],input[type=text],select{width:100%;height:58px;padding:0 14px;font:500 1.3rem Barlow,sans-serif;color:var(--creme);background:var(--carvao);border:1px solid var(--apagado);border-radius:3px;color-scheme:dark;-webkit-appearance:none;appearance:none}
 .calc input[type=date]{color-scheme:light;border-color:var(--tinta);background:#fff;color:var(--tinta)}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--bronze) 50%),linear-gradient(-45deg,transparent 50%,var(--bronze) 50%);background-size:8px 8px;background-position:calc(100% - 24px) 26px,calc(100% - 16px) 26px;background-repeat:no-repeat}
 .marca{display:flex!important;gap:12px;align-items:center;margin:10px 0 0!important;font-weight:500!important;font-size:1.2rem!important;color:var(--texto)!important;min-height:44px;cursor:pointer}
@@ -233,7 +233,7 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
         <li><b>Eu levo tudo do churrasco.</b>Carnes, carvão, espetos, tábuas e garçom. Tu só precisa cuidar da bebida, do gelo, dos pratos, dos talheres e da mesa.</li>
         <li><b>A escolha da carne fica comigo.</b>Eu mesmo seleciono e levo cada corte. É assim que eu consigo te garantir a qualidade no prato.</li>
         <li><b>Trabalho a partir de 20 pessoas.</b>Quando passa de 50, eu visito o local antes, pra planejar tudo com cuidado.</li>
-        <li><b>No litoral, este é o meu foco.</b>Capão Novo, Xangri-lá, Atlântida, Atlântida Sul e os condomínios da Estrada do Mar. Teu evento é em outro lugar? Me chama no direct do <a href="https://www.instagram.com/eu_assoprati/" rel="noopener">@eu_assoprati</a> e a gente conversa.</li>
+        <li><b>Me conta onde vai ser.</b>Atendo no litoral, em praias como Capão Novo, Xangri-lá e Atlântida, e também converso sobre outros lugares. Me diz onde é o teu, que a gente vê junto.</li>
         <li><b>A proposta é feita pra ti.</b>Primeiro eu entendo o teu evento, depois te passo o valor junto com o cardápio. O meu foco é a qualidade e o cuidado, mais do que o menor preço por pessoa.</li>
         <li><b>Me chama com antecedência.</b>De um dia pro outro eu não consigo entregar o cuidado que o teu evento merece.</li>
       </ul>
@@ -257,8 +257,8 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
         <p class="erro" id="e-data" hidden></p>
       </div>
       <div>
-        <label for="praia">Em qual praia?</label>
-        <select id="praia" aria-describedby="e-praia r-praia">
+        <label for="praia">Onde vai ser?</label>
+        <select id="praia" aria-describedby="e-praia">
           <option value="">Escolhe o lugar</option>
           <option>Capão Novo</option>
           <option>Xangri-lá</option>
@@ -267,8 +267,12 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
           <option>Condomínio na Estrada do Mar</option>
           <option value="fora">Outro lugar</option>
         </select>
-        <p class="recado" id="r-praia" aria-live="polite" hidden>O meu foco no litoral são essas praias e os condomínios da Estrada do Mar, mas me conta onde vai ser o teu evento, que a gente conversa. É só me chamar no direct do <a href="https://www.instagram.com/eu_assoprati/" rel="noopener">@eu_assoprati</a>.</p>
         <p class="erro" id="e-praia" hidden></p>
+      </div>
+      <div id="outro" hidden>
+        <label for="local">Qual é o lugar?</label>
+        <input type="text" id="local" maxlength="80" autocomplete="off" placeholder="Cidade, praia ou condomínio" aria-describedby="e-local">
+        <p class="erro" id="e-local" hidden></p>
       </div>
       <div>
         <label for="pessoas">Quantas pessoas, mais ou menos?</label>
@@ -278,7 +282,7 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
       </div>
       <button class="botao" type="submit" id="enviar">Abrir meu pedido no WhatsApp</button>
       <p class="miudo">Essas respostas não ficam guardadas aqui. Elas só vão pra mensagem que tu vai enviar.</p>
-      <noscript><p class="recado">Teu navegador está com o JavaScript desligado. Me chama no <a href="https://wa.me/5551995657817">WhatsApp</a> e me conta a data, a praia e quantas pessoas.</p></noscript>
+      <noscript><p class="recado">Teu navegador está com o JavaScript desligado. Me chama no <a href="https://wa.me/5551995657817">WhatsApp</a> e me conta a data, o lugar e quantas pessoas.</p></noscript>
     </form>
   </div>
 </section>
@@ -288,7 +292,7 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
   <p>Eu Asso pra Ti, gastronomia de fogo. <a href="https://www.instagram.com/eu_assoprati/" rel="noopener">@eu_assoprati</a></p>
   <details>
     <summary>Privacidade</summary>
-    <p>A data, a praia e o número de pessoas não são gravados nesta página. Eles entram no texto que abre no teu WhatsApp, e só chegam até o Eu Asso pra Ti se tu enviar a mensagem.</p>
+    <p>A data, o lugar e o número de pessoas não são gravados nesta página. Eles entram no texto que abre no teu WhatsApp, e só chegam até o Eu Asso pra Ti se tu enviar a mensagem.</p>
     <p id="priv-rastreio">Hoje esta página não usa cookies nem ferramentas de medição.</p>
     <p>Dúvida ou pedido sobre os teus dados: fala com a gente no direct do @eu_assoprati.</p>
     <button type="button" id="rever" hidden>Mudar minha escolha sobre a medição</button>
@@ -396,9 +400,9 @@ var IDS = { pixel: "1500556755558545", ga4: "", clarity: "" };
   function erro(c, t){ $("e-" + c).hidden = !t; $("e-" + c).textContent = t; if (t) $(c).setAttribute("aria-invalid", "true"); else $(c).removeAttribute("aria-invalid"); return !t; }
   $("praia").onchange = function(){
     var fora = this.value === "fora";
-    $("r-praia").hidden = !fora; $("enviar").hidden = fora; erro("praia", "");
-    if (fora) evento("ForaDaArea", "fora_da_area", {});
+    $("outro").hidden = !fora; erro("praia", ""); erro("local", "");
   };
+  $("local").oninput = function(){ erro("local", ""); };
   $("pessoas").oninput = function(){
     var n = +this.value; erro("pessoas", "");
     recado("r-pessoas", n > 0 && n < 20 ? "Eu costumo trabalhar a partir de 20 pessoas. Se o teu grupo é menor, me chama mesmo assim e a gente conversa."
@@ -411,16 +415,17 @@ var IDS = { pixel: "1500556755558545", ga4: "", clarity: "" };
   $("form").onsubmit = function(e){
     e.preventDefault();
     var d = valida(campo.value), sem = $("semdata").checked, praia = $("praia").value, n = +$("pessoas").value;
-    if (praia === "fora") return;
+    var fora = praia === "fora", local = fora ? $("local").value.trim().replace(/\s+/g, " ") : praia;
     var a = erro("data", d || sem ? "" : campo.value ? "Pra cuidar bem do teu evento, eu preciso de um pouco mais de tempo. Consegue uma data mais pra frente?" : "Falta só o dia. Se ainda não decidiu, é só marcar a opção acima.");
-    var b = erro("praia", praia ? "" : "Me conta em qual praia vai ser.");
+    var b = erro("praia", praia ? "" : "Me conta onde vai ser.");
+    var l = erro("local", !fora || local ? "" : "Escreve aqui a cidade, a praia ou o condomínio.");
     var c = erro("pessoas", n >= 1 && n <= 999 && n % 1 === 0 ? "" : "Me conta quantas pessoas, pode ser uma ideia.");
-    if (!(a && b && c)) { $(!a ? "data" : !b ? "praia" : "pessoas").focus(); return; }
+    if (!(a && b && l && c)) { $(!a ? "data" : !b ? "praia" : !l ? "local" : "pessoas").focus(); return; }
     var txt = ["Oi, Diego! Vi a tua página e quero um orçamento para o meu evento.", "",
       "Data: " + (d ? extenso(d) + " de " + d.getFullYear() : "ainda estou escolhendo"),
-      "Local: " + praia, "Pessoas: umas " + n];
+      "Local: " + local, "Pessoas: umas " + n];
     if (origem) txt.push("", origens[origem]);
-    evento("Lead", "generate_lead", { praia: praia, faixa: n < 20 ? "menos de 20" : n <= 30 ? "20 a 30" : n <= 50 ? "31 a 50" : "mais de 50", origem: origem || "direto" });
+    evento("Lead", "generate_lead", { praia: fora ? "outro lugar" : praia, faixa: n < 20 ? "menos de 20" : n <= 30 ? "20 a 30" : n <= 50 ? "31 a 50" : "mais de 50", origem: origem || "direto" });
     var url = "https://wa.me/5551995657817?text=" + encodeURIComponent(txt.join("\n"));
     setTimeout(function(){ location.href = url; }, ligado ? 350 : 0);
   };
