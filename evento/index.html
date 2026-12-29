@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eu Asso pra Ti | Churrasco completo pro teu evento no litoral</title>
+<meta name="description" content="Gastronomia de fogo pra eventos em Capão Novo, Xangri-lá, Atlântida, Atlântida Sul e condomínios da Estrada do Mar. Me conta a data, a praia e quantas pessoas.">
+<meta name="theme-color" content="#150F0B">
+<link rel="canonical" href="https://fabriciokaempf.github.io/eu-asso-pra-ti/evento/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="O teu evento começa muito antes do fogo.">
+<meta property="og:description" content="Quem planeja antes escolhe a data e o cardápio. Me conta como vai ser o teu.">
+<meta property="og:url" content="https://fabriciokaempf.github.io/eu-asso-pra-ti/evento/">
+<meta property="og:image" content="https://fabriciokaempf.github.io/eu-asso-pra-ti/evento/img/compartilhar.jpg">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" href="fontes/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Oswald;src:url(fontes/oswald.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:Barlow;src:url(fontes/BarlowCondensed-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(fontes/BarlowCondensed-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--carvao:#150F0B;--madeira:#21170F;--creme:#F3E7D3;--bronze:#CE9E5E;--texto:#D6C9B6;--apagado:#A89480;--cobre:#8A4F1D;--tinta:#2A1D13;--lado:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--carvao);color:var(--texto);font:500 1.25rem/1.45 Barlow,"Arial Narrow",sans-serif;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;text-transform:uppercase;color:var(--creme);line-height:1.17;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5.6vw,3.9rem)}
+a{color:var(--bronze)}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+.dentro{max-width:1240px;margin:0 auto;padding-inline:var(--lado)}
+section{scroll-margin-top:0}
+.botao{display:inline-block;background:var(--bronze);color:var(--carvao);font:600 1.3rem/1.2 Barlow,sans-serif;text-decoration:none;padding:17px 28px;border:0;border-radius:3px;cursor:pointer}
+.botao:hover{background:#E0B377}
+
+/* Abertura */
+.abre{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.abre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;z-index:-2}
+.abre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#150F0B 12%,rgba(21,15,11,.85) 46%,rgba(21,15,11,.12) 80%,rgba(21,15,11,.45))}
+.abre .logo{position:absolute;top:22px;left:var(--lado);width:132px}
+.abre .dentro{width:100%;padding-block:0 44px}
+.abre h1{font-size:clamp(2.7rem,11.5vw,4rem);max-width:11ch}
+.abre .botao{margin-right:22px}
+.abre p{margin:18px 0 26px;max-width:32ch;font-size:1.35rem;color:var(--creme)}
+.abre .olhar{display:inline-block;margin-right:22px;padding:12px 0;color:var(--creme);text-underline-offset:5px}
+.pausa{position:absolute;top:22px;right:var(--lado);width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,231,211,.5);background:rgba(21,15,11,.55);color:var(--creme);cursor:pointer;font-size:15px;line-height:1}
+@media(min-width:900px){
+ .abre{align-items:center}
+ .abre video{left:auto;right:0;width:50%;object-position:50% 60%}
+ .abre::after{background:linear-gradient(to right,#150F0B 50%,rgba(21,15,11,.35) 64%,rgba(21,15,11,0) 80%)}
+ .abre .logo{top:36px;width:170px;left:max(var(--lado),calc((100vw - 1240px)/2 + var(--lado)))}
+ .abre .dentro{padding-block:150px 60px}
+ .abre h1{font-size:clamp(3.8rem,6.1vw,5.6rem)}
+ .abre p{font-size:1.5rem}
+}
+
+/* Pratos */
+.pratos{padding-block:clamp(72px,10vw,130px)}
+.pratos header{max-width:740px;margin-bottom:44px}
+.pratos header p{margin-top:16px;font-size:1.35rem}
+.grade{display:grid;gap:34px 20px}
+.grade figure{margin-inline:calc(var(--lado)*-1)}
+.grade img{width:100%;height:100%;object-fit:cover}
+.moldura{overflow:hidden;aspect-ratio:1/1}
+.grade figcaption{padding:14px var(--lado) 0;max-width:46ch}
+.grade b{display:block;font:600 1.5rem/1.25 Oswald,sans-serif;text-transform:uppercase;color:var(--creme)}
+@media(min-width:800px){
+ .grade{grid-template-columns:repeat(12,1fr);gap:48px 24px}
+ .grade figure{margin:0}.grade figcaption{padding-inline:0}
+ .g5{grid-column:span 5}.g7{grid-column:span 7}.g4{grid-column:span 4}.g8{grid-column:span 8}
+ .grade .moldura{aspect-ratio:auto;height:clamp(380px,41vw,560px)}
+}
+
+/* Bastidores: a folha do cronograma */
+.folha{background:var(--creme);color:var(--tinta);padding-block:clamp(72px,10vw,130px)}
+.folha h2,.folha h3{color:var(--tinta)}
+.folha .topo{display:grid;gap:30px}
+.folha .topo p{font-size:1.35rem;max-width:44ch;margin-top:16px}
+.calc{border:2px solid var(--tinta);padding:22px;align-self:end}
+.calc label{display:block;font-weight:600;font-size:1.3rem;margin-bottom:10px}
+.calc p{font-size:1.15rem!important;margin-top:12px!important}
+.fases{list-style:none;padding:0;margin-top:56px}
+.fase{border-top:2px solid var(--tinta);padding-block:24px 36px;display:grid;gap:18px}
+.quando{font:600 1.35rem/1.25 Oswald,sans-serif;text-transform:uppercase;color:var(--cobre)}
+.quando span{display:block;font:600 1.15rem/1.35 Barlow,sans-serif;text-transform:none;color:var(--tinta);margin-top:4px}
+.passos{list-style:none;padding:0;display:grid;gap:22px 36px}
+.passos h3{font-size:1.3rem}
+.passos p{margin-top:4px}
+.tua h3::after{content:"tua parte";display:inline-block;margin-left:10px;padding:2px 9px 3px;background:var(--cobre);color:#fff;font:600 1rem/1.3 Barlow,sans-serif;text-transform:none;border-radius:2px;vertical-align:3px;white-space:nowrap}
+.soma{border-top:2px solid var(--tinta);padding-top:28px;font:600 clamp(1.6rem,3.6vw,2.4rem)/1.3 Oswald,sans-serif;text-transform:uppercase;max-width:26ch}
+@media(min-width:900px){
+ .folha .topo{grid-template-columns:1.5fr 1fr;gap:64px}
+ .fase{grid-template-columns:250px 1fr;gap:36px}
+ .passos{grid-template-columns:1fr 1fr}
+}
+
+/* Diego e combinado */
+.combinado{padding-block:clamp(72px,10vw,130px)}
+.combinado .dentro{display:grid;gap:44px}
+.combinado img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.regras{list-style:none;padding:0;margin-top:26px}
+.regras li{padding-block:16px;border-top:1px solid #4A3726}
+.regras b{display:block;color:var(--creme);font-weight:600;font-size:1.4rem;line-height:1.3}
+@media(min-width:900px){.combinado .dentro{grid-template-columns:5fr 6fr;gap:72px;align-items:center}}
+
+/* Formulário */
+.pedir{background:var(--madeira);padding-block:clamp(72px,10vw,120px)}
+.pedir .dentro{display:grid;gap:36px}
+.pedir .fala p{margin-top:16px;font-size:1.35rem;max-width:38ch}
+form{display:grid;gap:24px}
+form label,legend{display:block;font-weight:600;color:var(--creme);font-size:1.3rem;margin-bottom:8px}
+input[type=date],input[type=number],select{width:100%;height:58px;padding:0 14px;font:500 1.3rem Barlow,sans-serif;color:var(--creme);background:var(--carvao);border:1px solid var(--apagado);border-radius:3px;color-scheme:dark;-webkit-appearance:none;appearance:none}
+.calc input[type=date]{color-scheme:light;border-color:var(--tinta);background:#fff;color:var(--tinta)}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--bronze) 50%),linear-gradient(-45deg,transparent 50%,var(--bronze) 50%);background-size:8px 8px;background-position:calc(100% - 24px) 26px,calc(100% - 16px) 26px;background-repeat:no-repeat}
+.marca{display:flex!important;gap:12px;align-items:center;margin:10px 0 0!important;font-weight:500!important;font-size:1.2rem!important;color:var(--texto)!important;min-height:44px;cursor:pointer}
+.marca input{width:24px;height:24px;accent-color:var(--bronze);flex:none}
+.recado{margin-top:10px;padding-left:14px;border-left:3px solid var(--bronze);color:var(--creme)}
+.erro{margin-top:8px;color:#FFB39A;font-weight:600}
+[aria-invalid=true]{border-color:#FFB39A!important}
+.pedir .botao{width:100%;font-size:1.4rem;padding:20px}
+.miudo{font-size:1.1rem;color:var(--texto)}
+@media(min-width:900px){.pedir .dentro{grid-template-columns:1fr 1fr;gap:80px}}
+footer{padding-block:40px 60px;font-size:1.1rem;color:var(--texto)}
+footer summary{cursor:pointer;color:var(--creme);padding:10px 0}
+footer details p{max-width:70ch;margin:6px 0 12px}
+footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--bronze);text-decoration:underline;cursor:pointer}
+.aviso{position:fixed;inset:auto 0 0;z-index:9;background:var(--creme);color:var(--tinta);padding:18px var(--lado);font-size:1.15rem}
+.aviso div{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.aviso p{flex:1 1 320px}
+.aviso button{font:600 1.15rem Barlow,sans-serif;padding:12px 20px;border:2px solid var(--tinta);background:none;color:var(--tinta);border-radius:3px;cursor:pointer}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="abre">
+  <video id="brasa" muted loop playsinline preload="metadata" poster="img/brasa.jpg" aria-hidden="true"><source src="brasa.mp4" type="video/mp4"></video>
+  <img class="logo" src="img/logo.webp" alt="Eu Asso pra Ti, gastronomia de fogo" width="520" height="348">
+  <button class="pausa" id="pausa" type="button" aria-label="Pausar o vídeo">❚❚</button>
+  <div class="dentro">
+    <h1>O teu evento começa muito antes do fogo.</h1>
+    <p>Casa cheia, carne saindo no ponto e tu na mesa com a tua gente. Quem planeja antes escolhe a data e o cardápio.</p>
+    <a class="botao" href="#pedir">Planejar o meu evento</a>
+    <a class="olhar" href="#bastidores">Ver os bastidores</a>
+  </div>
+</header>
+
+<main>
+<section class="pratos" aria-labelledby="t-pratos">
+  <div class="dentro">
+    <header>
+      <h2 id="t-pratos">Primeiro vem o cheiro. Depois ninguém mais sai de perto.</h2>
+      <p>Tudo aqui saiu de evento meu. O teu cardápio nasce da nossa conversa, e isto é um pouco do que pode entrar nele.</p>
+    </header>
+    <div class="grade">
+      <figure class="g5"><div class="moldura"><img src="img/focaccia.webp" alt="Choripan de focaccia coberto de vinagrete, com o fogo aceso ao fundo" loading="lazy"></div><figcaption><b>Choripan de focaccia</b>Crocante por fora, macio por dentro, molho escorrendo pelo lado. É o que a turma mais pede.</figcaption></figure>
+      <figure class="g7"><div class="moldura"><img src="img/costela.webp" alt="Assado de tiras dourado, com os ossos à mostra, na tábua" loading="lazy"></div><figcaption><b>Assado de tiras</b>Gordura dourada, osso à mostra e aquele silêncio na mesa na primeira mordida.</figcaption></figure>
+      <figure class="g8"><div class="moldura"><img src="img/ancho.webp" alt="Cortes crus bem marmorizados, separados na tábua" loading="lazy"></div><figcaption><b>Entrecot marmorizado</b>Assim ele chega na tua casa. O marmoreio derrete devagar na brasa e vira sabor.</figcaption></figure>
+      <figure class="g4"><div class="moldura"><img src="img/ponto.webp" alt="Carne fatiada na tábua, dourada por fora e rosada por dentro" loading="lazy"></div><figcaption><b>O ponto certo</b>Casquinha dourada por fora, rosado e suculento por dentro.</figcaption></figure>
+      <figure class="g5"><div class="moldura"><img src="img/banana.webp" alt="Bananas cobertas de doce de leite na tábua" loading="lazy"></div><figcaption><b>Banana com doce de leite</b>Quente, brilhando, servida na tábua. Tem quem guarde lugar só pra ela.</figcaption></figure>
+      <figure class="g7"><div class="moldura"><img src="img/abacaxi.webp" alt="Abacaxi fatiado e servido na tábua de madeira" loading="lazy"></div><figcaption><b>Abacaxi na tábua</b>O frescor pra fechar, quando a conversa já não quer acabar.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="folha" id="bastidores" aria-labelledby="t-bast">
+  <div class="dentro">
+    <div class="topo">
+      <div>
+        <h2 id="t-bast">O teu convidado vê a tábua chegando. O resto, ninguém vê.</h2>
+        <p>Pra carne sair no ponto e na hora certa, tem muito trabalho antes. São até 12 etapas em cada evento, e é por causa delas que o padrão não muda.</p>
+      </div>
+      <div class="calc">
+        <label for="data-plano">Que dia vai ser o teu evento?</label>
+        <input type="date" id="data-plano">
+        <p id="calc-txt" aria-live="polite">Escolhe o dia e vê o cronograma com as tuas datas.</p>
+      </div>
+    </div>
+
+    <ol class="fases">
+      <li class="fase">
+        <div class="quando">Quanto antes<span data-q="hoje">É aqui que se escolhe o dia</span></div>
+        <ol class="passos">
+          <li class="tua"><h3>1. A conversa</h3><p>Tu me conta a data, quantas pessoas e como imaginou o evento.</p></li>
+          <li><h3>2. O cardápio</h3><p>Monto pensando no teu grupo, e a gente ajusta junto. Não tem cardápio pronto.</p></li>
+          <li class="tua"><h3>3. A reserva</h3><p>Com o sinal, o dia fica guardado no teu nome.</p></li>
+          <li><h3>4. O cronograma do fogo</h3><p>Qual corte entra primeiro, qual vem depois, a que horas cada um sai. Tudo escrito antes.</p></li>
+        </ol>
+      </li>
+      <li class="fase">
+        <div class="quando">10 dias antes<span data-q="dez"></span></div>
+        <ol class="passos" start="5">
+          <li class="tua"><h3>5. O número final</h3><p>Tu confirma quantas pessoas vão. É em cima disso que eu calculo tudo.</p></li>
+          <li><h3>6. A carne</h3><p>Escolho e negocio cada corte com o fornecedor dias antes. Tem carne que precisa descansar.</p></li>
+          <li><h3>7. A equipe</h3><p>Fecho o time do tamanho do teu evento, com garçom pra servir.</p></li>
+          <li><h3>8. A lista de conferência</h3><p>Faca, tábua, espeto, carvão, sal, molho. Item por item, pra nada faltar na tua casa.</p></li>
+        </ol>
+      </li>
+      <li class="fase">
+        <div class="quando">Na véspera<span data-q="vespera"></span></div>
+        <ol class="passos" start="9">
+          <li><h3>9. A focaccia</h3><p>Quando ela está no cardápio, a massa começa um dia antes e cresce sem pressa.</p></li>
+        </ol>
+      </li>
+      <li class="fase">
+        <div class="quando">No dia<span data-q="dia"></span></div>
+        <ol class="passos" start="10">
+          <li><h3>10. O fogo</h3><p>São 2h30 de preparo antes de servir: bancada montada, carvão aceso, cortes separados.</p></li>
+          <li><h3>11. A mesa</h3><p>Mais 2h30 servindo, no ritmo do cronograma. Ninguém precisa levantar pra pedir carne.</p></li>
+          <li><h3>12. A limpeza</h3><p>O que eu usei, eu deixo limpo. Tu termina o dia com a tua gente.</p></li>
+        </ol>
+      </li>
+    </ol>
+    <p class="soma">De 12 etapas, só 3 passam por ti. O fogo e todo o resto são comigo.</p>
+  </div>
+</section>
+
+<section class="combinado" aria-labelledby="t-comb">
+  <div class="dentro">
+    <img src="img/diego.webp" alt="Diego, do Eu Asso pra Ti, sorrindo enquanto fatia a carne na tábua" loading="lazy">
+    <div>
+      <h2 id="t-comb">Antes de me chamar, é bom tu saber</h2>
+      <ul class="regras">
+        <li><b>Eu levo tudo do churrasco.</b>Carnes, carvão, espetos, tábuas e garçom. Contigo ficam bebida, gelo, pratos, talheres e mesa.</li>
+        <li><b>A carne é sempre a que eu levo.</b>É assim que eu garanto o que chega no teu prato.</li>
+        <li><b>Trabalho a partir de 20 pessoas.</b>Acima de 50, eu visito o local antes.</li>
+        <li><b>No litoral, atendo uma região só.</b>Capão Novo, Xangri-lá, Atlântida, Atlântida Sul e os condomínios da Estrada do Mar.</li>
+        <li><b>Valor, só depois da conversa.</b>A proposta vem com o cardápio do teu evento. Se a procura é pelo menor preço por pessoa, eu não sou a melhor escolha.</li>
+        <li><b>De um dia pro outro, eu não faço.</b>Tu já viu ali em cima o porquê.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pedir" id="pedir" aria-labelledby="t-pedir">
+  <div class="dentro">
+    <div class="fala">
+      <h2 id="t-pedir">Imagina esse dia. Agora escolhe a data.</h2>
+      <p>Quem chama cedo escolhe o dia e monta o cardápio com calma. Quem deixa pra cima da hora fica com o dia que sobrar.</p>
+      <p>Me responde três coisas e a mensagem já abre pronta no teu WhatsApp. É só enviar.</p>
+    </div>
+    <form id="form" novalidate>
+      <div>
+        <label for="data">Que dia?</label>
+        <input type="date" id="data" aria-describedby="e-data r-data">
+        <label class="marca"><input type="checkbox" id="semdata"> Ainda estou escolhendo o dia</label>
+        <p class="recado" id="r-data" aria-live="polite" hidden></p>
+        <p class="erro" id="e-data" hidden></p>
+      </div>
+      <div>
+        <label for="praia">Em qual praia?</label>
+        <select id="praia" aria-describedby="e-praia r-praia">
+          <option value="">Escolhe o lugar</option>
+          <option>Capão Novo</option>
+          <option>Xangri-lá</option>
+          <option>Atlântida</option>
+          <option>Atlântida Sul</option>
+          <option>Condomínio na Estrada do Mar</option>
+          <option value="fora">Outro lugar</option>
+        </select>
+        <p class="recado" id="r-praia" aria-live="polite" hidden>Por aqui eu atendo só essas praias e os condomínios da Estrada do Mar. Se o teu evento é em outra região, me chama no direct do <a href="https://www.instagram.com/eu_assoprati/" rel="noopener">@eu_assoprati</a>.</p>
+        <p class="erro" id="e-praia" hidden></p>
+      </div>
+      <div>
+        <label for="pessoas">Quantas pessoas, mais ou menos?</label>
+        <input type="number" id="pessoas" inputmode="numeric" min="1" max="999" aria-describedby="e-pessoas r-pessoas">
+        <p class="recado" id="r-pessoas" aria-live="polite" hidden></p>
+        <p class="erro" id="e-pessoas" hidden></p>
+      </div>
+      <button class="botao" type="submit" id="enviar">Abrir meu pedido no WhatsApp</button>
+      <p class="miudo">Essas respostas não ficam guardadas aqui. Elas só vão pra mensagem que tu vai enviar.</p>
+      <noscript><p class="recado">Teu navegador está com o JavaScript desligado. Me chama no <a href="https://wa.me/5551995657817">WhatsApp</a> e me conta a data, a praia e quantas pessoas.</p></noscript>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="dentro">
+  <p>Eu Asso pra Ti, gastronomia de fogo. <a href="https://www.instagram.com/eu_assoprati/" rel="noopener">@eu_assoprati</a></p>
+  <details>
+    <summary>Privacidade</summary>
+    <p>A data, a praia e o número de pessoas não são gravados nesta página. Eles entram no texto que abre no teu WhatsApp, e só chegam até o Eu Asso pra Ti se tu enviar a mensagem.</p>
+    <p id="priv-rastreio">Hoje esta página não usa cookies nem ferramentas de medição.</p>
+    <p>Dúvida ou pedido sobre os teus dados: fala com a gente no direct do @eu_assoprati.</p>
+    <button type="button" id="rever" hidden>Mudar minha escolha sobre a medição</button>
+  </details>
+</footer>
+
+<div class="aviso" id="aviso" role="region" aria-label="Aviso de medição" hidden><div>
+  <p><b>Me dá uma mão?</b> Deixando eu medir as visitas desta página, tu me ajuda a ver o que dá pra melhorar e a entregar cada vez mais a excelência que os meus clientes merecem. Uso <span id="ferramentas"></span>, e só com o teu sim.</p>
+  <button type="button" id="nao">Prefiro não</button><button type="button" id="sim">Pode medir</button>
+</div></div>
+
+<script>
+/* RASTREIO: preencher só com IDs confirmados na conta. Vazio = ferramenta desligada e sem aviso na tela. */
+var IDS = { pixel: "1500556755558545", ga4: "", clarity: "" };
+
+(function(){
+  var $ = function(i){ return document.getElementById(i); };
+
+  /* ---------- medição, só depois do consentimento ---------- */
+  var nomes = [];
+  if (IDS.pixel) nomes.push("o Pixel da Meta");
+  if (IDS.ga4) nomes.push("o Google Analytics");
+  if (IDS.clarity) nomes.push("o Microsoft Clarity");
+  var lista = nomes.join(", ").replace(/, ([^,]*)$/, " e $1"), ligado = false;
+  function ler(){ try { return localStorage.getItem("eapt-medicao"); } catch(e){ return null; } }
+  function gravar(v){ try { localStorage.setItem("eapt-medicao", v); } catch(e){} }
+  function script(src){ var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
+  function ligar(){
+    if (ligado) return; ligado = true;
+    if (IDS.pixel) {
+      var n = window.fbq = function(){ n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      window._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      script("https://connect.facebook.net/en_US/fbevents.js");
+      fbq("set", "autoConfig", false, IDS.pixel); fbq("init", IDS.pixel); fbq("track", "PageView");
+    }
+    if (IDS.ga4) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+      script("https://www.googletagmanager.com/gtag/js?id=" + IDS.ga4);
+      gtag("js", new Date()); gtag("config", IDS.ga4);
+    }
+    if (IDS.clarity) {
+      window.clarity = window.clarity || function(){ (clarity.q = clarity.q || []).push(arguments); };
+      script("https://www.clarity.ms/tag/" + IDS.clarity); clarity("consent");
+    }
+  }
+  function evento(meta, ga, dados){
+    if (!ligado) return;
+    if (window.fbq) fbq(meta === "Lead" ? "track" : "trackCustom", meta, dados);
+    if (window.gtag) gtag("event", ga, dados);
+    if (window.clarity) clarity("event", ga);
+  }
+  if (nomes.length) {
+    $("ferramentas").textContent = lista;
+    $("priv-rastreio").textContent = "Com a tua autorização, esta página usa " + lista + " pra medir visitas e pedidos. A medição usa cookies. Sem autorização, nada é ativado.";
+    $("rever").hidden = false;
+    var escolha = ler();
+    if (escolha === "sim") ligar(); else if (escolha !== "nao") {
+      /* aparece depois da abertura, pra não cobrir o botão principal no celular */
+      var mostrar = function(){ if (scrollY > innerHeight * 0.35) { removeEventListener("scroll", mostrar); $("aviso").hidden = false; } };
+      addEventListener("scroll", mostrar, { passive: true }); mostrar();
+    }
+    $("sim").onclick = function(){ gravar("sim"); $("aviso").hidden = true; ligar(); };
+    $("nao").onclick = function(){ var tinha = ligado; gravar("nao"); $("aviso").hidden = true; if (tinha) location.reload(); };
+    $("rever").onclick = function(){ $("aviso").hidden = false; $("nao").focus(); };
+  }
+
+  /* ---------- vídeo ---------- */
+  var v = $("brasa"), p = $("pausa");
+  function rotulo(){ p.textContent = v.paused ? "▶" : "❚❚"; p.setAttribute("aria-label", v.paused ? "Tocar o vídeo" : "Pausar o vídeo"); }
+  v.onplay = v.onpause = rotulo;
+  p.onclick = function(){ v.paused ? v.play() : v.pause(); };
+  var poupar = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  if (!poupar) { var t = v.play(); if (t) t.catch(rotulo); }
+  rotulo();
+
+  /* ---------- datas ---------- */
+  var hoje = new Date(); hoje.setHours(0,0,0,0);
+  function soma(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function iso(d){ return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
+  function deIso(s){ var a = s.split("-"); return a.length === 3 ? new Date(+a[0], a[1]-1, +a[2]) : null; }
+  function extenso(d){ return d.toLocaleDateString("pt-BR", { weekday:"long", day:"numeric", month:"long" }); }
+  var minimo = soma(hoje, 2), campo = $("data"), plano = $("data-plano");
+  campo.min = plano.min = iso(minimo);
+  function valida(s){ var d = s && deIso(s); return d && d >= minimo && d.getFullYear() < hoje.getFullYear() + 4 ? d : null; }
+  function marca(q, t){ document.querySelector('[data-q="' + q + '"]').textContent = t; }
+  function recado(id, t){ $(id).hidden = !t; $(id).textContent = t; }
+
+  function cronograma(d){
+    if (!d) {
+      marca("hoje", "É aqui que se escolhe o dia"); marca("dez", ""); marca("vespera", ""); marca("dia", "");
+      $("calc-txt").textContent = "Escolhe o dia e vê o cronograma com as tuas datas.";
+      return;
+    }
+    var dias = Math.round((d - hoje) / 864e5), dez = soma(d, -10);
+    marca("hoje", dias > 10 ? "A partir de hoje, faltam " + dias + " dias" : "Hoje mesmo, faltam " + dias + " dias");
+    marca("dez", dez > hoje ? extenso(dez) : "No teu caso, já: me confirma na conversa");
+    marca("vespera", extenso(soma(d, -1))); marca("dia", extenso(d));
+    $("calc-txt").textContent = "Pronto. O cronograma aqui embaixo já está com as tuas datas.";
+  }
+  function mudou(origem){
+    var s = origem.value, d = valida(s);
+    if (origem === plano) { campo.value = d ? s : ""; if (d) $("semdata").checked = false; }
+    else plano.value = d ? s : "";
+    cronograma(d);
+    if (origem === plano && s && !d) $("calc-txt").textContent = "Esse dia não dá. De um dia pro outro eu não faço: escolhe uma data mais pra frente.";
+    recado("r-data", d && d < soma(hoje, 10) ? "Está em cima da hora. Me chama que eu te digo se ainda consigo fazer do jeito certo." : "");
+    if (d) erro("data", "");
+  }
+  campo.onchange = function(){ if (campo.value) $("semdata").checked = false; mudou(campo); };
+  plano.onchange = function(){ mudou(plano); };
+  $("semdata").onchange = function(){ if (this.checked) { campo.value = ""; mudou(campo); erro("data", ""); recado("r-data", "Tranquilo. Quanto antes tu definir, mais dias tu tem pra escolher."); } else recado("r-data", ""); };
+
+  /* ---------- formulário ---------- */
+  function erro(c, t){ $("e-" + c).hidden = !t; $("e-" + c).textContent = t; if (t) $(c).setAttribute("aria-invalid", "true"); else $(c).removeAttribute("aria-invalid"); return !t; }
+  $("praia").onchange = function(){
+    var fora = this.value === "fora";
+    $("r-praia").hidden = !fora; $("enviar").hidden = fora; erro("praia", "");
+    if (fora) evento("ForaDaArea", "fora_da_area", {});
+  };
+  $("pessoas").oninput = function(){
+    var n = +this.value; erro("pessoas", "");
+    recado("r-pessoas", n > 0 && n < 20 ? "Eu trabalho a partir de 20 pessoas. Pode me chamar, mas já sabendo que a gente vai precisar conversar sobre isso."
+      : n > 50 ? "Pra esse tamanho, eu visito o local antes de fechar contigo." : "");
+  };
+  var origens = { bio:"Vim pelo link da bio.", stories:"Vim pelos stories.", cliente:"Já sou cliente." };
+  var de = new URLSearchParams(location.search).get("de");
+  var origem = Object.prototype.hasOwnProperty.call(origens, de) ? de : "";
+
+  $("form").onsubmit = function(e){
+    e.preventDefault();
+    var d = valida(campo.value), sem = $("semdata").checked, praia = $("praia").value, n = +$("pessoas").value;
+    if (praia === "fora") return;
+    var a = erro("data", d || sem ? "" : campo.value ? "De um dia pro outro eu não faço. Escolhe uma data mais pra frente." : "Escolhe o dia ou marca que ainda está escolhendo.");
+    var b = erro("praia", praia ? "" : "Escolhe em qual praia vai ser.");
+    var c = erro("pessoas", n >= 1 && n <= 999 && n % 1 === 0 ? "" : "Me diz quantas pessoas, mesmo que seja uma ideia.");
+    if (!(a && b && c)) { $(!a ? "data" : !b ? "praia" : "pessoas").focus(); return; }
+    var txt = ["Oi, Diego! Vi a tua página e quero um orçamento para o meu evento.", "",
+      "Data: " + (d ? extenso(d) + " de " + d.getFullYear() : "ainda estou escolhendo"),
+      "Local: " + praia, "Pessoas: umas " + n];
+    if (origem) txt.push("", origens[origem]);
+    evento("Lead", "generate_lead", { praia: praia, faixa: n < 20 ? "menos de 20" : n <= 30 ? "20 a 30" : n <= 50 ? "31 a 50" : "mais de 50", origem: origem || "direto" });
+    var url = "https://wa.me/5551995657817?text=" + encodeURIComponent(txt.join("\n"));
+    setTimeout(function(){ location.href = url; }, ligado ? 350 : 0);
+  };
+  if (campo.value) mudou(campo);
+})();
+</script>
+</body>
+</html>
