@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eu Asso pra Ti | Churrasco completo pro teu evento</title>
-<meta name="description" content="Gastronomia de fogo pro teu evento, no litoral e onde mais tu quiser reunir a tua gente. Me conta a data, o lugar e quantas pessoas.">
+<meta name="description" content="Gastronomia de fogo pro teu evento, no litoral e onde mais tu quiser reunir quem tu gosta. Me conta a data, o lugar e quantas pessoas.">
 <meta name="theme-color" content="#150F0B">
 <link rel="canonical" href="https://fabriciokaempf.github.io/eu-asso-pra-ti/evento/">
 <meta property="og:type" content="website">
@@ -60,8 +60,10 @@ section{scroll-margin-top:0}
  .abre .logo{top:22px;width:120px}
  .abre .dentro{padding-block:112px 28px}
  .abre h1{font-size:min(5.2vw,10.4vh)}
- .abre p{font-size:1.25rem;margin:14px 0 18px}
+ .abre p{font-size:1.25rem;margin:14px 0 18px;max-width:40ch}
 }
+
+.convite{margin-top:28px}
 
 /* Pratos */
 .pratos{padding-block:clamp(72px,10vw,130px)}
@@ -148,7 +150,7 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
   <img class="logo" src="img/logo.webp" alt="Eu Asso pra Ti, gastronomia de fogo" width="520" height="348">
   <div class="dentro">
     <h1>O teu evento começa muito antes do fogo.</h1>
-    <p>Casa cheia, carne saindo no ponto e tu na mesa com a tua gente. Quem planeja antes escolhe a data e o cardápio.</p>
+    <p>Casa cheia, carne saindo no ponto e tu aproveitando com quem tu gosta. Planejando cedo, tu escolhe a data e o cardápio com calma.</p>
     <a class="botao" href="#pedir">Planejar o meu evento</a>
     <a class="olhar" href="#bastidores">Ver os bastidores</a>
   </div>
@@ -159,7 +161,7 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
   <div class="dentro">
     <header>
       <h2 id="t-pratos">Primeiro vem o cheiro. Depois ninguém mais sai de perto.</h2>
-      <p>Tudo aqui saiu de evento meu. O teu cardápio nasce da nossa conversa, e isto é um pouco do que pode entrar nele.</p>
+      <p>Tudo aqui saiu de eventos que eu tive a alegria de assar. O teu cardápio nasce da nossa conversa, e isto é um pouco do que pode entrar nele.</p>
     </header>
     <div class="grade">
       <figure class="g5"><div class="moldura"><img src="img/focaccia.webp" alt="Choripan de focaccia coberto de vinagrete, com o fogo aceso ao fundo" loading="lazy"></div><figcaption><b>Choripan de focaccia</b>Crocante por fora, macio por dentro, molho escorrendo pelo lado. É o que a turma mais pede.</figcaption></figure>
@@ -177,12 +179,12 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
     <div class="topo">
       <div>
         <h2 id="t-bast">O teu convidado vê a tábua chegando. Aqui eu te mostro o que vem antes.</h2>
-        <p>Pra carne sair no ponto e na hora certa, tem muito trabalho antes. São até 12 etapas em cada evento, e é por causa delas que o padrão não muda.</p>
+        <p>Pra carne sair no ponto e na hora certa, tem muito trabalho antes. São até 12 etapas em cada evento, e é esse cuidado que chega no teu prato.</p>
       </div>
       <div class="calc">
         <label for="data-plano">Que dia vai ser o teu evento?</label>
         <input type="date" id="data-plano">
-        <p id="calc-txt" aria-live="polite">Escolhe o dia e vê o cronograma com as tuas datas.</p>
+        <p id="calc-txt" aria-live="polite">Escolhe o dia, que eu te mostro o cronograma com as tuas datas.</p>
       </div>
     </div>
 
@@ -190,10 +192,10 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
       <li class="fase">
         <div class="quando">Quanto antes<span data-q="hoje">É aqui que se escolhe o dia</span></div>
         <ol class="passos">
-          <li class="tua"><h3>1. A conversa</h3><p>Tu me conta a data, quantas pessoas e como imaginou o evento.</p></li>
+          <li class="tua"><h3>1. A conversa</h3><p>Quero te ouvir: a data, quantas pessoas e como tu imaginou esse dia.</p></li>
           <li><h3>2. O cardápio</h3><p>Monto pensando no teu grupo, e a gente ajusta junto, até ficar com a cara do teu evento.</p></li>
-          <li class="tua"><h3>3. A reserva</h3><p>Com o sinal, o dia fica guardado no teu nome.</p></li>
-          <li><h3>4. O cronograma do fogo</h3><p>Qual corte entra primeiro, qual vem depois, a que horas cada um sai. Tudo escrito antes.</p></li>
+          <li class="tua"><h3>3. A reserva</h3><p>Com o sinal, eu guardo o dia no teu nome, e tu já pode ir convidando.</p></li>
+          <li><h3>4. O cronograma do fogo</h3><p>Qual corte entra primeiro, qual vem depois, a que horas cada um sai. Tudo escrito antes, pra tu não te preocupar com nada.</p></li>
         </ol>
       </li>
       <li class="fase">
@@ -201,7 +203,7 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
         <ol class="passos" start="5">
           <li class="tua"><h3>5. O número final</h3><p>Tu me confirma quantas pessoas vão, e eu calculo tudo pra todo mundo comer bem.</p></li>
           <li><h3>6. A carne</h3><p>Escolho e negocio cada corte com o fornecedor dias antes. Tem carne que precisa descansar.</p></li>
-          <li><h3>7. A equipe</h3><p>Fecho o time do tamanho do teu evento, com garçom pra servir.</p></li>
+          <li><h3>7. A equipe</h3><p>Fecho o time do tamanho do teu evento, com garçom pra servir vocês com atenção.</p></li>
           <li><h3>8. A lista de conferência</h3><p>Faca, tábua, espeto, carvão, sal, molho. Item por item, pra nada faltar na tua casa.</p></li>
         </ol>
       </li>
@@ -221,6 +223,7 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
       </li>
     </ol>
     <p class="soma">De 12 etapas, só 3 passam por ti. Do fogo e de todo o resto, cuido eu, com o maior gosto.</p>
+    <a class="botao convite" href="#pedir">Contar como vai ser o meu evento</a>
   </div>
 </section>
 
@@ -232,10 +235,10 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
       <ul class="regras">
         <li><b>Eu levo tudo do churrasco.</b>Carnes, carvão, espetos, tábuas e garçom. Tu só precisa cuidar da bebida, do gelo, dos pratos, dos talheres e da mesa.</li>
         <li><b>A escolha da carne fica comigo.</b>Eu mesmo seleciono e levo cada corte. É assim que eu consigo te garantir a qualidade no prato.</li>
-        <li><b>Trabalho a partir de 20 pessoas.</b>Quando passa de 50, eu visito o local antes, pra planejar tudo com cuidado.</li>
+        <li><b>Cuido de eventos a partir de 20 pessoas.</b>Quando passa de 50, eu visito o local antes, pra planejar tudo com cuidado.</li>
         <li><b>Me conta onde vai ser.</b>Atendo no litoral, em praias como Capão Novo, Xangri-lá e Atlântida, e também converso sobre outros lugares. Me diz onde é o teu, que a gente vê junto.</li>
-        <li><b>A proposta é feita pra ti.</b>Primeiro eu entendo o teu evento, depois te passo o valor junto com o cardápio. O meu foco é a qualidade e o cuidado, mais do que o menor preço por pessoa.</li>
         <li><b>Me chama com antecedência.</b>De um dia pro outro eu não consigo entregar o cuidado que o teu evento merece.</li>
+        <li><b>A proposta é feita pra ti.</b>Primeiro eu entendo o teu evento, depois te passo o valor junto com o cardápio. O meu foco é a qualidade e o cuidado, mais do que o menor preço por pessoa.</li>
       </ul>
     </div>
   </div>
@@ -244,8 +247,8 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
 <section class="pedir" id="pedir" aria-labelledby="t-pedir">
   <div class="dentro">
     <div class="fala">
-      <h2 id="t-pedir">Imagina esse dia. Agora escolhe a data.</h2>
-      <p>Quem chama cedo escolhe o dia e monta o cardápio com calma. Me conta o que tu está imaginando, e a gente começa a planejar junto.</p>
+      <h2 id="t-pedir">Imagina esse dia. Vamos planejar juntos?</h2>
+      <p>Me conta o que tu está imaginando, vai ser um prazer te ouvir. Chamando cedo, tu escolhe o dia e a gente monta o cardápio com calma.</p>
       <p>São só três perguntas rápidas, e a mensagem já abre pronta no teu WhatsApp.</p>
     </div>
     <form id="form" novalidate>
@@ -280,8 +283,8 @@ footer button{background:none;border:0;padding:10px 0;font:inherit;color:var(--b
         <p class="recado" id="r-pessoas" aria-live="polite" hidden></p>
         <p class="erro" id="e-pessoas" hidden></p>
       </div>
-      <button class="botao" type="submit" id="enviar">Abrir meu pedido no WhatsApp</button>
-      <p class="miudo">Essas respostas não ficam guardadas aqui. Elas só vão pra mensagem que tu vai enviar.</p>
+      <button class="botao" type="submit" id="enviar">Falar com o Diego no WhatsApp</button>
+      <p class="miudo">É só uma conversa, sem compromisso. O que tu escreveu aqui vai direto pra tua mensagem e não fica guardado nesta página.</p>
       <noscript><p class="recado">Teu navegador está com o JavaScript desligado. Me chama no <a href="https://wa.me/5551995657817">WhatsApp</a> e me conta a data, o lugar e quantas pessoas.</p></noscript>
     </form>
   </div>
@@ -374,7 +377,7 @@ var IDS = { pixel: "1500556755558545", ga4: "", clarity: "" };
   function cronograma(d){
     if (!d) {
       marca("hoje", "É aqui que se escolhe o dia"); marca("dez", ""); marca("vespera", ""); marca("dia", "");
-      $("calc-txt").textContent = "Escolhe o dia e vê o cronograma com as tuas datas.";
+      $("calc-txt").textContent = "Escolhe o dia, que eu te mostro o cronograma com as tuas datas.";
       return;
     }
     var dias = Math.round((d - hoje) / 864e5), dez = soma(d, -10);
